@@ -1,0 +1,216 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vita Care - About Us</title>
+
+
+
+
+
+
+
+
+<!-- Bootstrap CSS -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<!-- Custom CSS -->
+
+
+
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<!-- Top Bar -->
+
+<div class="top-bar">
+    Opening Hours: Monday to Sunday- 8am to 10pm
+</div>
+
+<!-- Logo + Contact + Buttons -->
+
+<div class="container py-3">
+    <div class="row align-items-center text-center">
+        <div class="col-md-3 d-flex justify-content-center">
+            <div class="logo"><span class="logo-icon">🧬</span> VitaCare</div>
+        </div>
+        <div class="col-md-3 contact-box">
+            <i class="bi bi-envelope contact-icon"></i>
+            <div class="contact-title">Email</div>
+            <div>info@vitacare.com</div>
+        </div>
+        <div class="col-md-3 contact-box">
+            <i class="bi bi-telephone contact-icon"></i>
+            <div class="contact-title">Call Now</div>
+            <div>+91 98765 43210</div>
+        </div>
+        <div class="col-md-3 text-center d-flex justify-content-center gap-2">
+             {% if user.is_authenticated %}
+                    <a href="{% url 'book_appointment' %}" class="appointment-btn">APPOINTMENT</a>
+                {% else %}
+                    <a href="{% url 'login' %}?next={% url 'book_appointment' %}" class="appointment-btn">APPOINTMENT</a>
+                {% endif %}
+              
+               
+                <a href="{% url 'signup' %}" class="signup-btn">SIGN UP</a>
+               
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">HOME</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">ABOUT</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">SERVICE</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'doctors' %}">DOCTORS</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'blog' %}">BLOGS</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">CONTACT</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- About Section -->
+
+<section class="about-section">
+    <div><img src="https://cdn.pixabay.com/photo/2014/11/21/14/03/operation-540598_1280.jpg" alt="Vita Care System"></div>
+    <div class="about-content">
+        <h2>About Vita Care</h2>
+        <p>Vita Care is a Healthcare Management System designed to simplify hospital and clinic operations, improving patient care and administrative efficiency.</p>
+        <p>It offers modules for appointments, patient records, billing, and staff management.</p>
+        <h3>Mission</h3>
+        <p>To provide an innovative, reliable, and user-friendly software solution that enhances healthcare management and patient experience.</p>
+        <h3>Vision</h3>
+        <p>To be the leading healthcare management platform that empowers clinics and hospitals with smart, efficient, and digital solutions.</p>
+        <button class="about-btn">Learn More</button>
+    </div>
+</section>
+
+
+
+<!-- Experience/Departments/Awards -->
+
+<section class="eda-section">
+    <h2>Why Choose VitaCare</h2>
+    <div class="eda-container">
+        <div class="eda-box">
+            <h3>Our Experience</h3>
+            <p>With years of innovation in digital healthcare, VitaCare provides reliable, secure, and efficient solutions that streamline patient and hospital workflows.</p>
+        </div>
+        <div class="eda-box">
+            <h3>Departments</h3>
+            <ul>
+                <li>General Medicine</li>
+                <li>Cardiology</li>
+                <li>Neurology</li>
+                <li>Orthopedics</li>
+                <li>Emergency</li>
+            </ul>
+        </div>
+        <div class="eda-box">
+            <h3>Awards & Recognition</h3>
+            <p>VitaCare has been recognized for excellence in healthcare innovation, patient data security, and digital service delivery. Our solutions have earned awards for smart design, technology impact, and improving patient experience.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+
+<section class="gallery-section" id="gallery">
+    <h2>Collected Shots of Our Hospital</h2>
+    <p style="color: #2092ac;">Leverage agile frameworks to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy...</p>
+    <div class="gallery-container">
+        <div class="gallery-box">
+            <img src="https://cdn.pixabay.com/photo/2017/03/13/21/41/scientist-2141259_1280.jpg" alt="Facility 01">
+            <h5 >Facility 01 </h5>
+            <h4 style="color: #007bff;"> Laboratory Research</h4>
+            <p>Our advanced laboratory facility is equipped with state-of-the-art microscopes and diagnostic tools. Highly trained medical researchers work around the clock to ensure accurate test results and innovative medical discoveries.</p>
+        </div>
+        <div class="gallery-box">
+            <img src="https://cdn.pixabay.com/photo/2017/05/26/15/06/doctor-2346235_1280.jpg" alt="Facility 02">
+            <h5>Facility 02</h5>
+            <h4 style="color: #007bff;"> Blood Testing  </h4>
+            <p> Precision and care define our diagnostic center. From blood tests to complex screenings, our team ensures safe procedures, accurate reports, and professional patient handling with world-class hygiene standards.  </p>
+        </div>
+        <div class="gallery-box">
+            <img src="https://cdn.pixabay.com/photo/2016/11/14/03/05/surgery-1822458_1280.jpg" alt="Facility 03">
+            <h5>Facility 03</h5>
+            <h4 style="color: #007bff;">Surgical Operation Theatre</h4>
+            <p>Our modern operation theatre is handled by expert surgeons and skilled nursing staff. With cutting-edge equipment and strict sterilization protocols, we ensure safe surgeries and the highest quality patient care.</p>
+        </div>
+    </div>
+</section>
+
+
+
+  <!-- FOOTER -->
+<footer style="background-color:#021d38; color:white; padding:50px 20px; display:flex; justify-content:space-around; flex-wrap:wrap; margin-top:40px;">
+        <div style="width:250px;">
+            <h2 style="color:white;">Vitacare</h2>
+            <p>Providing advanced medical care with a focus on patient comfort and safety. Your health, our priority.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <p>Home</p>
+            <p>About Us</p>
+            <p>Doctors</p>
+            <p>Services</p>
+        </div>
+        <div>
+            <h3>Legal</h3>
+            <p>Privacy Policy</p>
+            <p>Terms of Service</p>
+            <p>Cookie Policy</p>
+        </div>
+        <div>
+            <h3></h3>
+            H.NO.8-2-120/86
+            Bnajara Hills,Road No.12
+            <p>Hyderabad,Telangana-500034</p>
+              <div class="social-icons mt-3">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-whatsapp"></i></a>
+                </div>
+                <p>
+                    <p>
+            <input type="email" placeholder="Email address" style="padding:10px; border-radius:5px; border:none; width:180px;">
+            
+            <button style="padding:10px 15px; margin-left:5px; border:none; border-radius:5px; background-color:#0a6cf1; color:white; cursor:pointer;">Go</button>
+                </p></p>
+        </div>
+        <div style="width:100%; text-align:center; margin-top:30px; border-top:1px solid gray; padding-top:20px;">
+            © 2025 Vitacare Health Inc. All rights reserved.
+        </div>
+    </footer>
+
+
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+
+-->
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

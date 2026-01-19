@@ -1,0 +1,165 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f8fc;
+    }
+
+    .container {
+        display: flex;
+        height: 100vh;
+        
+    }
+
+    /* LEFT SIDE */
+    .left-box {
+        width: 50%;
+        background: #e9f2ff;
+        padding: 60px 50px;
+        box-sizing: border-box;
+    }
+
+    .left-box h2 {
+        color: #003366;
+        font-size: 26px;
+        margin-bottom: 40px;
+    }
+
+    .point {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 25px;
+        font-size: 17px;
+        color: #003366;
+    }
+
+    .point span {
+        font-size: 28px;
+        margin-right: 12px;
+    }
+
+    /* RIGHT SIDE (LOGIN FORM) */
+    .right-box {
+        width: 50%;
+        background: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        box-sizing: border-box;
+    }
+
+    .login-form {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .login-form h3 {
+        text-align: center;
+        color: #003366;
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 12px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 12px;
+        background: #007bff;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .login-button:hover {
+        background: #005fcc;
+    }
+
+    .forgot {
+        text-align: right;
+        margin-top: 5px;
+        font-size: 14px;
+    }
+
+    .forgot a {
+        color: #005fcc;
+        text-decoration: none;
+    }
+
+    .signup {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 15px;
+    }
+
+    .signup a {
+        color: #005fcc;
+        text-decoration: none;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-box">
+        <h2>Get access to everything Vitacare offers</h2>
+
+        <div class="point"><span>🩺</span> Personalized tools for managing your health</div>
+        <div class="point"><span>📩</span> Health updates delivered to your inbox</div>
+        <div class="point"><span>📚</span> Save articles & medical information</div>
+        <div class="point"><span>👨‍⚕️</span> Expert insights and patient stories</div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-box">
+        <div class="login-form">
+            <h3>Log In</h3>
+
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                {% if error %}
+                    <p style="color:red;">{{ error }}</p>
+                {% endif %}
+
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+
+                <div class="forgot"><a href="#">Forgot Password?</a></div>
+
+                <button type="submit" class="login-button">Log In</button>
+            </form>
+
+            <div class="Register">
+                <br>
+                Don't have an account? <a href="{% url 'signup' %}">Register</a> <a href="{% url 'home' %}">Home</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

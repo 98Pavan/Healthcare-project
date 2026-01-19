@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8fb;
+    padding: 40px 0;
+}
+nav {
+    background: #0a5278;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    gap: 15px;
+}
+nav a { color: white; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+.appointment-container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #0a5278;
+}
+.my-appointments-btn {
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: #0a5278;
+    text-decoration: underline;
+}
+.my-appointments-btn:hover { color: #063c56; }
+.form-group { margin-bottom: 15px; }
+label { font-weight: bold; display: block; margin-bottom: 6px; }
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    background: #fdfdfd;
+}
+textarea { height: 100px; resize: none; }
+button {
+    width: 100%;
+    padding: 12px;
+    background: #0a5278;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover { background: #063c56; }
+.time-slot-container { margin-bottom: 25px; }
+.time-slot-title { font-weight: bold; color: #0a5278; margin-bottom: 10px; }
+.time-slots { display: flex; flex-wrap: wrap; gap: 10px; }
+.slot {
+    flex: 1 1 30%;
+    padding: 10px;
+    background: #e5f3ff;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.slot:hover:not(.booked) { background: #0a5278; color: white; }
+.slot.booked { background: #c7c7c7; color: #555; cursor: not-allowed; }
+.slot.selected { background: #0a5278 !important; color: white !important; }
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'book_appointment' %}">Book Appointment</a>
+    {% if user.is_authenticated %}
+        <span>Hi, {{ user.first_name }}</span>
+        <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Signup</a>
+    {% endif %}
+</nav>
+
+<div class="appointment-container">
+
+    <h2>Book Appointment</h2>
+
+    <!-- My Appointments Link -->
+    <a href="{% url 'my_appointments' %}" class="my-appointments-btn">View My Appointments</a>
+
+    <div class="form-group">
+        <label>Select Appointment Date</label>
+        <input type="date" id="appointmentDate" min="{{ today }}">
+    </div>
+
+    <div class="time-slot-container" id="slotsSection" style="display:none;">
+        <div class="time-slot-title">Available Time Slots</div>
+        <div class="time-slots" id="slotContainer"></div>
+    </div>
+
+    <form id="appointmentForm" method="POST">
+        {% csrf_token %}
+        <div class="form-group"><label>Full Name</label><input type="text" id="full_name" name="full_name" value="{{ user.first_name }}" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="email" name="email" value="{{ user.username }}" required></div>
+        <div class="form-group"><label>Phone</label><input type="text" id="phone" name="phone" value="{{ user.profile.phone }}" required></div>
+
+        <div class="form-group">
+            <label>Department</label>
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="Dental">Dental</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Physiotherapy">Physiotherapy</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Doctor</label>
+            <select id="doctor" name="doctor" required>
+                <option value="">Select Doctor</option>
+                <option value="Dr. John">Dr. John</option>
+                <option value="Dr. Smith">Dr. Smith</option>
+                <option value="Dr. Michael">Dr. Michael</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Message</label>
+            <textarea id="message" name="message"></textarea>
+        </div>
+
+        <input type="hidden" id="selectedTime" name="time">
+
+        <button type="submit">Submit Appointment</button>
+    </form>
+</div>
+
+<script>
+// ---------- CSRF setup ----------
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.startsWith(name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+const csrftoken = getCookie('csrftoken');
+
+// ---------- Time slots ----------
+const slotContainer = document.getElementById('slotContainer');
+const slotsSection = document.getElementById('slotsSection');
+const selectedTimeInput = document.getElementById('selectedTime');
+const appointmentForm = document.getElementById('appointmentForm');
+
+const allSlots = [
+    "9:00 AM","9:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM",
+    "12:00 PM","12:30 PM","1:00 PM","1:30 PM","2:00 PM","2:30 PM",
+    "3:00 PM","3:30 PM","4:00 PM","4:30 PM","5:00 PM"
+];
+
+document.getElementById('appointmentDate').addEventListener('change', async function() {
+    const date = this.value;
+    if (!date) return;
+
+    slotContainer.innerHTML = "";
+    slotsSection.style.display = "block";
+
+    try {
+        const res = await fetch('/appointments/api/booked_slots/');
+        const data = await res.json();
+
+        const bookedSlots = data.slots
+            .filter(s => s.date === date)
+            .map(s => s.time);
+
+        allSlots.forEach(time => {
+            const div = document.createElement('div');
+            div.textContent = time;
+            div.className = "slot";
+
+            if (bookedSlots.includes(time)) div.classList.add('booked');
+
+            div.addEventListener('click', () => {
+                if (div.classList.contains('booked')) return;
+                document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+                div.classList.add('selected');
+                selectedTimeInput.value = time;
+            });
+
+            slotContainer.appendChild(div);
+        });
+
+    } catch (err) {
+        alert("Failed to load available slots");
+    }
+});
+
+// ---------- Form submit ----------
+appointmentForm.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    if (!selectedTimeInput.value) {
+        alert("Please select a time slot!");
+        return;
+    }
+
+    const data = {
+        full_name: document.getElementById("full_name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        department: document.getElementById("department").value,
+        doctor: document.getElementById("doctor").value,
+        date: document.getElementById('appointmentDate').value,
+        time: selectedTimeInput.value,
+        message: document.getElementById("message").value
+    };
+
+    try {
+        const res = await fetch('/appointments/api/submit_appointment/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRFToken': csrftoken   // ✅ CSRF token added
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        if (res.ok) {
+            alert(result.message);
+            appointmentForm.reset();
+            slotContainer.innerHTML = "";
+            slotsSection.style.display = "none";
+        } else {
+            alert(result.error || "Failed to book appointment");
+        }
+
+    } catch (err) {
+        alert("Error submitting appointment");
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SLIDER -->
+<div id="heroSlider" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="hero-slide" style="background-image: url('https://cdn.pixabay.com/photo/2019/04/03/03/06/treatment-4099432_640.jpg');">
+                <div class="hero-content">
+                    <h1>We Care About Your Health</h1>
+                    <p>We at vitacare believe that a healthy mind and a healthy body goes a long way in ensuring a healthy soul!</p>
+                    <a href="{% url 'about' %}"><button class="about-btn">ABOUT</button></a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="hero-slide" style="background-image: url('https://cdn.pixabay.com/photo/2024/04/09/05/38/ai-generated-8685102_640.jpg');">
+                <div class="hero-content">
+                    <h1>Your Health is Our Priority</h1>
+                    <p>Best Doctors. Advanced Treatment. Trusted Care.</p>
+                    <a href="{% url 'doctors' %}"><button class="about-btn">DOCTORS</button></a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="hero-slide" style="background-image: url('https://cdn.pixabay.com/photo/2024/03/26/11/57/doctor-8656663_640.jpg');">
+                <div class="hero-content">
+                    <h1>Trusted Care for Everyone</h1>
+                    <p>We provide world-class health care services.</p>
+                    <a href="{% url 'blog' %}"><button class="about-btn">BLOGS</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- EMERGENCY / SERVICE / WORKING HOURS -->
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-4 text-center feature-box">
+            <div class="feature-icon">📞</div>
+            <h4>EMERGENCY CASES</h4>
+            <h3>1-800-700-6200</h3>
+            <p>When an emergency happens, minutes matter.</p>
+        </div>
+        <div class="col-md-4 text-center feature-box">
+            <div class="feature-icon">🩺</div>
+            <h4>24 HOUR SERVICE</h4>
+            <p>Vitacare are pioneers of emergency care in India. 24-hour emergency care guarantees you the highest levels of skill, expertise, and infrastructure.</p>
+            <button class="btn btn-outline-light mt-2">Read more</button>
+        </div>
+        <div class="col-md-4 text-center feature-box">
+            <div class="feature-icon">⏰</div>
+            <h4>WORKING HOURS</h4>
+            <p>MON – FRI : 8:00AM – 10:00PM</p>
+            <p>SAT – SUN : 8:00AM – 6:00PM</p>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<div class="container my-5">
+    <h2 class="text-center mb-4">Our Services</h2>
+    <div class="row">
+        <div class="col-md-3 text-center block1">
+            <div class="icon-box"><i class="bi bi-hospital"></i></div>
+            <h4>Emergency Care</h4>
+            <p>24/7 quick response emergency medical support.</p>
+        </div>
+        <div class="col-md-3 text-center block2">
+            <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+            <h4>Cardiology</h4>
+            <p>Advanced heart checkup and treatment.</p>
+        </div>
+        <div class="col-md-3 text-center block3">
+            <div class="icon-box"><i class="bi bi-capsule"></i></div>
+            <h4>Pharmacy</h4>
+            <p>All medicines available 24/7 with home delivery.</p>
+        </div>
+        <div class="col-md-3 text-center block4">
+            <div class="icon-box"><i class="bi bi-people"></i></div>
+            <h4>Qualified Doctors</h4>
+            <p>Experienced doctors across all departments.</p>
+        </div>
+    </div>
+</div>
+
+<!-- EXPERT DOCTORS -->
+<div class="container my-5">
+    <h2 class="text-center mb-4">Our Expert Doctors</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://cdn.pixabay.com/photo/2017/05/23/17/12/doctor-2337835_640.jpg" alt="Doctor 1">
+                        <h4>Dr. Robert Barrethion</h4>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Dr. Robert Barrethion</h4>
+                        <p>Cardiologist</p>
+                        <p>20+ years experience</p>
+                        <a href="{% url 'book_appointment' %}" class="btn btn-light mt-3">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://cdn.pixabay.com/photo/2024/09/03/15/21/ai-generated-9019520_640.png" alt="Doctor 2">
+                        <h4>Jason Stewart</h4>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Jason Stewart</h4>
+                        <p>Pregnancy</p>
+                        <p>10+ years experience</p>
+                        <a href="{% url 'book_appointment' %}" class="btn btn-light mt-3">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://cdn.pixabay.com/photo/2024/05/16/07/55/medical-students-8765276_1280.jpg" alt="Doctor 3">
+                        <h4>Dr. Sansa Stark</h4>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Dr. Sansa Stark</h4>
+                        <p>General Physician</p>
+                        <p>15+ years experience</p>
+                        <a href="{% url 'book_appointment' %}" class="btn btn-light mt-3">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section text-center text-white py-5">
+    <div class="container">
+        <h2 class="fw-bold mb-5">What Our Patients Say</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-5 mx-3">
+                <div class="testimonial-card p-4">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="testimonial-img" alt="Patient 1">
+                    <h5 class="mt-4">ADAM ROSE</h5>
+                    <p>“I am extremely satisfied with the service I received. Thanks to their expert care, I recovered much faster than expected!”</p>
+                </div>
+            </div>
+            <div class="col-md-5 mx-3">
+                <div class="testimonial-card p-4">
+                    <img src="https://randomuser.me/api/portraits/men/70.jpg" class="testimonial-img" alt="Patient 2">
+                    <h5 class="mt-4">DAVID WARNER</h5>
+                    <p>“My treatment experience here was truly outstanding. The doctors were knowledgeable and compassionate.”</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
