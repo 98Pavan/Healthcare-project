@@ -1,0 +1,1962 @@
+/* Top Bar */
+.top-bar {
+    background: #f1fbff;
+    padding: 10px 0;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* Logo */
+.logo {
+    font-size: 40px;
+    font-weight: 700;
+    color: #003049;
+    display: flex;
+    align-items: center;
+}
+
+.logo-icon {
+    font-size: 45px;
+    margin-right: 8px;
+    color: #00bcd4;
+}
+
+/* Contact Items */
+.contact-box {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+.contact-icon {
+    font-size: 35px;
+    color: #00bcd4;
+}
+
+.contact-title {
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* Buttons */
+.appointment-btn {
+    background: #00bcd4;
+    color: #fff;
+    padding: 12px 28px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.appointment-btn:hover {
+    background: #0096a5;
+}
+
+.signup-btn {
+    background: #065a74;
+    color: #fff;
+    padding: 12px 22px;
+    font-weight: 1000;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.signup-btn:hover {
+    background: #033f50;
+}
+
+/* Navbar */
+.navbar-custom {
+    background: #12c4d9;
+}
+
+.navbar-custom .nav-link {
+    color: #fff !important;
+    font-size: 17px;
+    padding-right: 25px;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link:hover {
+    opacity: 0.7;
+}
+
+/* Hero Section */
+.hero-slide {
+    height: 380px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 20px 40px;
+    border-radius: 8px;
+}
+
+.hero-content h1 {
+    font-size: 45px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 17px;
+}
+
+.about-btn {
+    padding: 10px 28px;
+    background: #00a6b3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.about-btn:hover {
+    background: #007681;
+}
+
+/* Feature Boxes */
+.feature-box {
+    background: #31a3b9;
+    color: white;
+    padding: 40px 25px;
+    height: 100%;
+    border-radius: 8px;
+}
+
+.feature-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+/* Service Blocks */
+.block1, .block2, .block3, .block4 {
+    background: #dbd8d8;
+    padding: 25px;
+    border-radius: 10px;
+    transition: 0.3s;
+    border: 1px solid #fff6f6;
+}
+
+.block1:hover, .block2:hover, .block3:hover, .block4:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Service Icons */
+.icon-box {
+    font-size: 45px;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+h4 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #0c0b0b;
+}
+
+/* Service Tabs */
+.service-tabs .nav-link {
+    border: 2px solid #1bbdcf;
+    margin: 0 6px;
+    color: #082a2e;
+    font-weight: 600;
+    padding: 10px 22px;
+}
+
+.service-tabs .nav-link.active {
+    background-color: #1bbdcf;
+    color: #fff;
+}
+
+.title-line {
+    width: 50px;
+    height: 3px;
+    background: #1bbdcf;
+    border: none;
+    margin: 10px 0 20px 0;
+}
+
+/* Doctor Card Flip */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 360px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+}
+
+.flip-card-front h4 {
+    padding: 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.flip-card-back {
+    background: #4ca5a8;
+    color: white;
+    transform: rotateY(180deg);
+    padding: 25px;
+    text-align: center;
+}
+
+/* Testimonial Section */
+.testimonial-section {
+    position: relative;
+    background: url('https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg') center/cover no-repeat;
+    padding: 100px 0;
+}
+
+.testimonial-card {
+    background: rgb(241, 238, 238);
+    color: rgb(8, 7, 7);
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+    position: relative;
+    padding-top: 50px;
+}
+
+.testimonial-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid white;
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Carousel dots */
+.dot {
+    height: 10px;
+    width: 10px;
+    margin: 5px;
+    background-color: #111111;
+    border-radius: 50%;
+    display: inline-block;
+    opacity: 0.6;
+}
+
+.dot:hover {
+    opacity: 1;
+}
+
+/* FAQ Section */
+.faq-section {
+    background: #b4e1f0;
+    width: 100%;
+}
+
+.faq-section .card {
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+}
+
+.faq-section .card-header {
+    background: #f5f8fa;
+    border-radius: 10px;
+}
+
+.faq-section .btn-link {
+    text-decoration: none;
+    font-size: 18px;
+    color: #0a7092;
+    font-weight: 600;
+}
+
+.faq-section .card-body {
+    background: white;
+    font-size: 16px;
+    line-height: 1.6;
+    border-radius: 0 0 10px 10px;
+}
+
+/* Footer */
+footer {
+    background: #0d6efd;
+    color: white;
+    padding: 20px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 16px;
+    margin-right: 8px;
+    padding: 6px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: white;
+    color: #0a1d3a;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------------------------- */
+/* General Body & Fonts         */
+/* ---------------------------- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------------------------- */
+/* Top Bar                       */
+/* ---------------------------- */
+.top-bar {
+    background: #f1fbff;
+    padding: 10px 0;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ---------------------------- */
+/* Logo                          */
+/* ---------------------------- */
+.logo {
+    font-size: 40px;
+    font-weight: 700;
+    color: #003049;
+    display: flex;
+    align-items: center;
+}
+
+.logo-icon {
+    font-size: 45px;
+    margin-right: 8px;
+    color: #00bcd4;
+}
+
+/* ---------------------------- */
+/* Contact Box                   */
+/* ---------------------------- */
+.contact-box {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+.contact-icon {
+    font-size: 35px;
+    color: #00bcd4;
+}
+
+.contact-title {
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* ---------------------------- */
+/* Buttons                        */
+/* ---------------------------- */
+.appointment-btn {
+    background: #00bcd4;
+    color: #fff;
+    padding: 12px 28px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.appointment-btn:hover {
+    background: #0096a5;
+}
+
+.signup-btn {
+    background: #065a74;
+    color: #fff;
+    padding: 12px 22px;
+    font-weight: 700;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.signup-btn:hover {
+    background: #033f50;
+}
+
+/* ---------------------------- */
+/* Navbar Customization          */
+/* ---------------------------- */
+.navbar-custom {
+    background: #12c4d9;
+}
+
+.navbar-custom .nav-link {
+    color: #fff !important;
+    font-size: 17px;
+    padding-right: 25px;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link:hover {
+    opacity: 0.7;
+}
+
+/* ---------------------------- */
+/* Flip Card - Doctors           */
+/* ---------------------------- */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 360px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 300px; /* uniform height for all doctor images */
+    object-fit: cover;
+}
+
+.flip-card-front h4 {
+    padding: 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.flip-card-back {
+    background: #4ca5a8;
+    color: white;
+    transform: rotateY(180deg);
+    padding: 25px;
+    text-align: center;
+}
+
+/* ---------------------------- */
+/* Testimonials                  */
+/* ---------------------------- */
+.testimonial-box {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+/* ---------------------------- */
+/* Features                      */
+/* ---------------------------- */
+.feature-box {
+    padding: 20px;
+}
+
+.feature-box img {
+    width: 50px;
+    margin-bottom: 12px;
+}
+
+/* ---------------------------- */
+/* Footer                        */
+/* ---------------------------- */
+footer {
+    background-color:#021d38;
+    color:white;
+    padding:50px 20px;
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 16px;
+    margin-right: 8px;
+    padding: 6px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: white;
+    color: #0a1d3a;
+}
+
+/* ---------------------------- */
+/* Hero Section Text            */
+/* ---------------------------- */
+.hero h3 {
+    font-size: 20px;
+    background: rgba(255,255,255,0.2);
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-top: 20px;
+    line-height: 1.5;
+    color: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  body {
+            font-family: Arial, sans-serif;
+        }
+
+  /* Top strip */
+  .top-bar {
+    background: linear-gradient(90deg,#eaf9fb, #f1fbff);
+    padding: 8px 0;
+    font-size: 0.95rem;
+    color: #065a74;
+    text-align: center;
+  }
+
+ /* Top Bar */
+        .top-bar {
+            background: #f1fbff;
+            padding: 10px 0;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 40px;
+            font-weight: 700;
+            color: #003049;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            font-size: 45px;
+            margin-right: 8px;
+            color: #00bcd4;
+        }
+
+        /* Contact Items */
+        .contact-box {
+            text-align: center;
+            padding: 10px 20px;
+        }
+
+        .contact-icon {
+            font-size: 35px;
+            color: #00bcd4;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Appointment Button */
+        .appointment-btn {
+            background: #00bcd4;
+            color: #fff;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .appointment-btn:hover {
+            background: #0096a5;
+        }
+
+        .signup-btn {
+            background: #065a74;
+            color: #fff;
+            padding: 12px 22px;
+            font-weight: 1000;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .signup-btn:hover {
+            background: #033f50;
+        }
+
+
+        /* Navbar */
+        .navbar-custom {
+            background: #12c4d9;
+        }
+
+        .navbar-custom .nav-link {
+            color: #fff !important;
+            font-size: 17px;
+            padding-right: 25px;
+            font-weight: 600;
+        }
+
+        .navbar-custom .nav-link:hover {
+            opacity: 0.7;
+        }
+
+
+  /* Hero */
+  .hero {
+    background-image: url('https://cdn.pixabay.com/photo/2024/06/17/10/16/doctors-8835368_640.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    color: #fff;
+    padding: 80px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(4,23,34,0.45), rgba(4,23,34,0.5));
+  }
+  .hero .hero-content{
+    position:relative;
+    z-index:2;
+    max-width: 1100px;
+    text-align:center;
+  }
+  .hero h1 {
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    margin-bottom: .8rem;
+    background: rgba(255,255,255,0.08);
+    display:inline-block;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+  .hero p { opacity:.95; max-width:780px; margin:auto; }
+
+  /* Section styles */
+  .section {
+    padding: 46px 18px;
+  }
+  .section .section-title {
+    font-size:1.6rem;
+    color: var(--accent);
+    font-weight:700;
+    margin-bottom:1.25rem;
+  }
+
+  /* Cards & services */
+  .service-card {
+    border-radius: 12px;
+    overflow:hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+    background: #fff;
+  }
+  .service-card img { height: 180px; object-fit:cover; width:100%; }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(11,44,77,.09);
+  }
+
+ /* Testimonials */
+        .testimonial-box {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Features */
+        .feature-box {
+            padding: 20px;
+        }
+
+        .feature-box img {
+            width: 50px;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background: #0d6efd;
+            color: white;
+            padding: 20px;
+        }
+        .social-icons a {
+    color: white;
+    font-size: 16px;
+    margin-right: 8px;
+    padding: 6px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: inline-block;
+    transition: 0.3s;
+}
+.social-icons a:hover {
+    background: white;
+    color: #0a1d3a;
+}
+
+
+
+
+
+
+
+
+
+  /* Carousel/track (keeps your original auto sliding idea) */
+  .carousel-track {
+    display:flex;
+    gap:20px;
+    animation: slide 14s linear infinite;
+  }
+  @keyframes slide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* FAQ */
+  details summary {
+    list-style: none;
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+    margin-bottom: .5rem;
+  }
+  details[open] { background: #fff; padding: 1rem; border-radius: 10px; box-shadow: var(--card-shadow); }
+
+  /* Footer */
+  .site-footer {
+    background: #042739;
+    color: #d8eef5;
+    padding: 28px 18px;
+    border-radius: 10px;
+  }
+  .site-footer a { color: #9feaf8; text-decoration: none; }
+  .btn-pill { border-radius: 999px; }
+
+  /* Small screens */
+  @media (max-width: 768px){
+    .top-bar { font-size: .9rem; }
+    .hero { padding: 48px 18px; }
+    .hero p { font-size: .95rem; }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f9fb;
+    color: #333;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+.top-bar {
+    background: #081829;
+    color: white;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =========================
+   HEADER LOGO + CONTACT
+========================= */
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #021d38;
+}
+
+.logo-icon {
+    font-size: 40px;
+    margin-right: 5px;
+}
+
+.contact-box {
+    text-align: center;
+}
+
+.contact-icon {
+    font-size: 28px;
+    color: #007bff;
+}
+
+.contact-title {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* Buttons */
+.appointment-btn {
+    background: #007bff;
+    border: none;
+    padding: 8px 22px;
+    color: white;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.signup-btn {
+    background: #021d38;
+    border: none;
+    padding: 8px 22px;
+    color: white;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar-custom {
+    background: #021d38;
+}
+
+.nav-link {
+    color: white !important;
+    padding: 10px 20px !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #00cfff !important;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 60px 5%;
+    background: white;
+}
+
+.about-section img {
+    width: 480px;
+    height: 380px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    color: #021d38;
+}
+
+.about-content p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.about-btn {
+    background: #007bff;
+    padding: 10px 25px;
+    border-radius: 6px;
+    color: white;
+    border: none;
+    font-size: 16px;
+}
+
+/* =========================
+   PROMO VIDEO SECTION
+========================= */
+
+.promo-video {
+    background: url('https://images.unsplash.com/photo-1580281658629-6cdbf2ca20fa') center/cover;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.promo-block {
+    text-align: center;
+    color: white;
+}
+
+.play-btn {
+    background: rgba(255,255,255,0.8);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 32px;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #021d38;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+    background: white;
+}
+
+/* =========================
+   VIDEO POPUP
+========================= */
+
+#videoPopup {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    animation: fadeIn 0.25s ease;
+}
+
+.popup-content {
+    position: relative;
+    background: black;
+    padding: 10px;
+    border-radius: 10px;
+    animation: zoomIn 0.25s ease;
+}
+
+.close-btn {
+    position: absolute;
+    top: -35px;
+    right: -35px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* =========================
+   EDA SECTION (Experience / Departments / Awards)
+========================= */
+
+.eda-section {
+    padding: 60px 5%;
+    background: #f0f5ff;
+}
+
+.eda-section h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #021d38;
+}
+
+.eda-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.eda-box {
+    width: 30%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.eda-box h3 {
+    color: #007bff;
+}
+
+/* =========================
+   GALLERY SECTION
+========================= */
+
+.gallery-section {
+    padding: 60px 5%;
+    background: #fff;
+    text-align: center;
+}
+
+.gallery-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.gallery-box {
+    width: 30%;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.gallery-box img {
+    width: 100%;
+    height: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background-color: #021d38;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-section {
+    width: 220px;
+}
+
+.footer-logo {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    color: white;
+}
+
+.email-box {
+    display: flex;
+    margin-top: 10px;
+}
+
+.email-box input {
+    padding: 8px;
+    width: 150px;
+    border: none;
+}
+
+.email-box button {
+    background: #007bff;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+}
+
+.footer-bottom {
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    border-top: 1px solid #ffffff33;
+    padding-top: 10px;
+}
+
+
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-section img {
+        width: 100%;
+        height: auto;
+    }
+
+    .eda-box, .gallery-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer {
+        text-align: center;
+    }
+
+    .footer-section {
+        width: 100%;
+         margin-bottom: 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        body {
+            
+            font-family: "Poppins", sans-serif;
+        }
+            
+        
+
+        /* Top Bar */
+        .top-bar {
+            background: #e3f5f7;
+            padding: 10px 0;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 40px;
+            font-weight: 700;
+            color: #003049;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            font-size: 45px;
+            margin-right: 8px;
+            color: #00bcd4;
+        }
+
+        /* Contact Items */
+        .contact-box1{
+            text-align: center;
+            padding: 10px 20px;
+        }
+
+        .contact-icon {
+            font-size: 35px;
+            color: #00bcd4;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Appointment Button */
+        .appointment-btn {
+            background: #00bcd4;
+            color: #fff;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .appointment-btn:hover {
+            background: #0096a5;
+        }
+
+        .signup-btn {
+            background: #065a74;
+            color: #fff;
+            padding: 12px 22px;
+            font-weight: 1000;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .signup-btn:hover {
+            background: #033f50;
+        }
+
+
+        /* Navbar */
+        .navbar-custom {
+            background: #12c4d9;
+        }
+
+        .navbar-custom .nav-link {
+            color: #fff !important;
+            font-size: 17px;
+            padding-right: 25px;
+            font-weight: 600;
+        }
+
+        .navbar-custom .nav-link:hover {
+            opacity: 0.7;
+        }
+
+        
+  
+
+        .contact-header {
+            background: url('https://images.pexels.com/photos/269077/pexels-photo-269077.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500') 
+                        center/cover no-repeat;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background-blend-mode: overlay;
+            background-color: rgba(0, 90, 160, 0.5);
+        }
+
+        .contact-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 6px 25px rgba(0,0,0,0.1);
+        }
+
+        .info-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 6px 20px rgba(0,0,0,0.08);
+            transition: 0.3s ease-in-out;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .info-card i {
+            color: #007bff;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+             /* Testimonials */
+        .testimonial-box {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Features */
+        .feature-box {
+            padding: 20px;
+        }
+
+        .feature-box img {
+            width: 50px;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background: #0d6efd;
+            color: white;
+            padding: 20px;
+        }
+        .social-icons a {
+    color: white;
+    font-size: 16px;
+    margin-right: 8px;
+    padding: 6px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: inline-block;
+    transition: 0.3s;
+}
+.social-icons a:hover {
+    background: white;
+    color: #0a1d3a;
+}
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* blog page css */
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #f1fbff;
+            padding: 10px 0;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 40px;
+            font-weight: 700;
+            color: #003049;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            font-size: 45px;
+            margin-right: 8px;
+            color: #00bcd4;
+        }
+
+        /* Contact Items */
+        .contact-box {
+            text-align: center;
+            padding: 10px 20px;
+        }
+
+        .contact-icon {
+            font-size: 35px;
+            color: #00bcd4;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Appointment Button */
+        .appointment-btn {
+            background: #00bcd4;
+            color: #fff;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .appointment-btn:hover {
+            background: #0096a5;
+        }
+
+        .signup-btn {
+            background: #065a74;
+            color: #fff;
+            padding: 12px 22px;
+            font-weight: 1000;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .signup-btn:hover {
+            background: #033f50;
+        }
+
+
+        /* Navbar */
+        .navbar-custom {
+            background: #12c4d9;
+        }
+
+        .navbar-custom .nav-link {
+            color: #fff !important;
+            font-size: 17px;
+            padding-right: 25px;
+            font-weight: 600;
+        }
+
+        .navbar-custom .nav-link:hover {
+            opacity: 0.7;
+        }
+
+        
+ 
+
+
+  
+
+
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
