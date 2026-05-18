@@ -1,0 +1,410 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitaCare - Health Care</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+
+
+
+</head>
+<body>
+  <!-- 🔹 Opening Hours -->
+    <div class="top-bar">
+        Opening Hours: Monday to Sunday- 8am to 10pm
+    </div>
+
+    <!-- 🔹 Logo + Email + Phone + Appointment + Sign Up -->
+    <div class="container py-3">
+        <div class="row align-items-center text-center">
+
+            <!-- Logo -->
+            <div class="col-md-3 d-flex justify-content-center">
+                <div class="logo">
+                    <span class="logo-icon">🧬</span> VitaCare
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-3 contact-box">
+                <i class="bi bi-envelope contact-icon"></i>
+                <div class="contact-title">Email</div>
+                <div>info@vitacare.com</div>
+            </div>
+
+            <!-- Phone -->
+            <div class="col-md-3 contact-box">
+                <i class="bi bi-telephone contact-icon"></i>
+                <div class="contact-title">Call Now</div>
+                <div>+91 98765 43210</div>
+            </div>
+
+            <!-- Appointment + Sign Up Buttons -->
+            <div class="col-md-3 text-center d-flex justify-content-center gap-2">
+                 {% if user.is_authenticated %}
+                    <a href="{% url 'book_appointment' %}" class="appointment-btn">APPOINTMENT</a>
+                {% else %}
+                    <a href="{% url 'login' %}?next={% url 'book_appointment' %}" class="appointment-btn">APPOINTMENT</a>
+                {% endif %}
+              
+               
+                <a href="{% url 'signup' %}" class="signup-btn">SIGN UP</a>
+               
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 🔹 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">SERVICE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'doctors' %}">DOCTORS</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="{% url 'blog' %}">BLOGS</a></li>
+                     
+
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">CONTACT</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+ 
+  <!-- Hero / Banner -->
+  <section class="container hero mb-4" aria-label="Main banner">
+    <div class="hero-content">
+      <h1>Our Hospital Services</h1>
+      <p class="mt-3 mb-4">
+        We provide world-class healthcare with advanced medical facilities, expert doctors, and 24/7 emergency support.
+        Your health and safety are our top priorities.
+      </p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="{% url 'services' %}" class="btn btn-light btn-pill px-4">Explore Services</a>
+        <button class="btn btn-outline-light btn-pill px-4" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+          Book Appointment
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Clinical content -->
+  <section id="about" class="section bg-white shadow-sm rounded-3 container mb-4">
+    <div class="row align-items-center">
+      <div class="col-lg-6 pe-lg-5">
+        <h2 class="section-title">Clinical & Medical Information</h2>
+        <p>
+          We provide world-class healthcare with advanced medical facilities, expert doctors, and 24/7 emergency support.
+          Our hospital provides comprehensive clinical and medical services designed to ensure accurate diagnosis,
+          effective treatment, and complete patient care.
+        </p>
+        <p>
+          We follow strict safety standards, advanced treatment protocols, and use modern diagnostic technologies to
+          offer reliable healthcare for all age groups. Whether it is routine check-ups, emergency care, or specialized
+          treatments, our clinical team is committed to providing compassionate care with a focus on your recovery and well-being.
+        </p>
+      </div>
+
+      <div class="col-lg-6">
+        <!-- small feature list -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 d-flex align-items-start gap-3">
+              <i class="bi bi-activity fs-3 text-primary"></i>
+              <div>
+                <h6 class="mb-1">Advanced Diagnostics</h6>
+                <small class="text-muted">Accurate tests & imaging</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 d-flex align-items-start gap-3">
+              <i class="bi bi-heart-pulse fs-3 text-primary"></i>
+              <div>
+                <h6 class="mb-1">Expert Doctors</h6>
+                <small class="text-muted">Experienced & compassionate</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 d-flex align-items-start gap-3">
+              <i class="bi bi-truck fs-3 text-primary"></i>
+              <div>
+                <h6 class="mb-1">24/7 Emergency</h6>
+                <small class="text-muted">Ambulance & emergency ward</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 d-flex align-items-start gap-3">
+              <i class="bi bi-shield-check fs-3 text-primary"></i>
+              <div>
+                <h6 class="mb-1">Safety Standards</h6>
+                <small class="text-muted">Strict hygiene & protocols</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auto-moving carousel-like specialties -->
+  <section id="services" class="section container mb-4">
+    <h3 class="section-title text-center">Our Medical Specialties</h3>
+
+    <div class="overflow-hidden">
+      <div class="d-flex carousel-track py-3">
+        <!-- card 1 -->
+        <div class="card service-card me-3" style="min-width:270px;">
+         <img src="https://images.pexels.com/photos/4687290/pexels-photo-4687290.jpeg" alt="xray">
+          <div class="card-body">
+            <h5 class="card-title">Advanced micro tests</h5>
+          </div>
+        </div>
+
+        <div class="card service-card me-3" style="min-width:270px;">
+          <img src="https://images.pexels.com/photos/5726835/pexels-photo-5726835.jpeg"  alt="microscope">
+          <div class="card-body">
+            <h5 class="card-title">Tests</h5>
+          </div>
+        </div>
+
+        <div class="card service-card me-3" style="min-width:270px;">
+          <img src="https://images.pexels.com/photos/4586728/pexels-photo-4586728.jpeg"  alt="laser"treatment>
+          <div class="card-body">
+            <h5 class="card-title">laser treatment</h5>
+          </div>
+        </div>
+
+        <div class="card service-card me-3" style="min-width:270px;">
+          <img src="https://images.pexels.com/photos/11198236/pexels-photo-11198236.jpeg" alt="surgery">
+          <div class="card-body">
+            <h5 class="card-title">computer assist surgery</h5>
+          </div>
+        </div>
+
+        <div class="card service-card me-3" style="min-width:270px;">
+          <img src="https://images.pexels.com/photos/9629678/pexels-photo-9629678.jpeg" alt="test">
+          <div class="card-body">
+            <h5 class="card-title"> test   </h5>
+          </div>
+        </div>
+
+        <div class="card service-card me-3" style="min-width:270px;">
+          <img src="https://images.pexels.com/photos/5996762/pexels-photo-5996762.jpeg"  alt="pediatricks">
+          <div class="card-body">
+            <h5 class="card-title">Pediatrics</h5>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section container mb-4">
+    <h3 class="section-title text-center">Frequently Asked Questions</h3>
+
+    <div class="mx-auto" style="max-width:900px;">
+      <details class="mb-2">
+        <summary>Why should I choose this hospital?</summary>
+        <p class="mb-0 mt-2">We offer expert doctors, modern equipment, and trusted treatment with affordable care.</p>
+      </details>
+
+      <details class="mb-2">
+        <summary>What services do you provide?</summary>
+        <p class="mb-0 mt-2">We provide emergency care, surgeries, diagnostics, maternity care, and more.</p>
+      </details>
+
+      <details class="mb-2">
+        <summary>Do you offer 24/7 emergency care?</summary>
+        <p class="mb-0 mt-2">Yes, our emergency ward and ambulance services operate 24/7.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Provided Services Grid -->
+  <section class="section container mb-4">
+    <h3 class="section-title text-center">Provided Services</h3>
+    <p class="text-center mb-4">Here are some of the services we provide for your better health.</p>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://www.marvelhospitals.in/wp-content/uploads/2022/04/Internal-Medicine-Clinic-Header-Cover-11-1024x576.jpg" class="card-img-top" alt="general medicine">
+          <div class="card-body">
+            <h5 class="card-title">General Medicine</h5>
+            <p class="card-text">Complete primary care for common illnesses.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jKcQq2RFghlerkAtu6U5TgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" class="card-img-top" alt="emergency">
+          <div class="card-body">
+            <h5 class="card-title">Emergency</h5>
+            <p class="card-text">24/7 emergency care with advanced support.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://www.heartwest.com.au/wp-content/uploads/2023/05/heart-palpitations.png" class="card-img-top" alt="cardiology">
+          <div class="card-body">
+            <h5 class="card-title">Cardiology</h5>
+            <p class="card-text">Heart check-ups, ECG, Echo, and treatments.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.zRLGjeVKclkIYIGHCLugfwHaEJ?w=626&h=351&rs=1&pid=ImgDetMain&o=7&rm=3" class="card-img-top" alt="orthopedics">
+          <div class="card-body">
+            <h5 class="card-title">Orthopedics</h5>
+            <p class="card-text">Bone, joint, and spine care services.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.vC8qmXVjt7MSjrcpORC6kAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" class="card-img-top" alt="gynecology">
+          <div class="card-body">
+            <h5 class="card-title">Gynecology</h5>
+            <p class="card-text">Women’s health, pregnancy, and delivery care.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://img.freepik.com/premium-photo/photo-doctor-holding-little-cute-baby_763111-26722.jpg" class="card-img-top" alt="pediatrics">
+          <div class="card-body">
+            <h5 class="card-title">Pediatrics</h5>
+            <p class="card-text">Child care, vaccination, and growth monitoring.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://www.wilmingtonhealth.com/wp-content/uploads/2012/12/GettyImages-1190138450-1.jpg" class="card-img-top" alt="dermatology">
+          <div class="card-body">
+            <h5 class="card-title">Dermatology</h5>
+            <p class="card-text">Skin, hair, and allergy treatments.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://www.actionhospital.in/public/uploads/Banner/speciality-banner/ent_for_second_slide.jpg" class="card-img-top" alt="ENT">
+          <div class="card-body">
+            <h5 class="card-title">ENT</h5>
+            <p class="card-text">Ear, nose, and throat check-ups and treatments.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card service-card h-100">
+          <img src="https://res.cloudinary.com/heartland-dental/c_fill,f_auto,w_960/v1632520424/_practice/1618/hero/hero_m4epr2hkwqqywnshp0vm" class="card-img-top" alt="dental care">
+          <div class="card-body">
+            <h5 class="card-title">Dental Care</h5>
+            <p class="card-text">Teeth cleaning, extraction, braces, and more.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+      
+<!-- FOOTER -->
+<footer style="background-color:#0b2742; color:white; padding:50px 20px; display:flex; justify-content:space-around; flex-wrap:wrap; margin-top:40px;">
+        <div style="width:250px;">
+            <h2 style="color:white;">Vitacare</h2>
+            <p>Providing advanced medical care with a focus on patient comfort and safety. Your health, our priority.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <p>Home</p>
+            <p>About Us</p>
+            <p>Doctors</p>
+            <p>Services</p>
+        </div>
+        <div>
+            <h3>Legal</h3>
+            <p>Privacy Policy</p>
+            <p>Terms of Service</p>
+            <p>Cookie Policy</p>
+        </div>
+        <div>
+            <h3></h3>
+            H.NO.8-2-120/86
+            Bnajara Hills,Road No.12
+            <p>Hyderabad,Telangana-500034</p>
+              <div class="social-icons mt-3">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-whatsapp"></i></a>
+                </div>
+                <p>
+                    <p>
+            <input type="email" placeholder="Email address" style="padding:10px; border-radius:5px; border:none; width:180px;">
+            
+            <button style="padding:10px 15px; margin-left:5px; border:none; border-radius:5px; background-color:#0a6cf1; color:white; cursor:pointer;">Go</button>
+                </p></p>
+        </div>
+        <div style="width:100%; text-align:center; margin-top:30px; border-top:1px solid gray; padding-top:20px;">
+            © 2025 Vitacare Health Inc. All rights reserved.
+        </div>
+    </footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!----icons-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+
+
+ 
+
+  
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+
+</body>
+</html>

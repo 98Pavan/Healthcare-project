@@ -1,0 +1,351 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaCare – Health Care Blogs</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #f1fbff;
+            padding: 10px 0;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 40px;
+            font-weight: 700;
+            color: #003049;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            font-size: 45px;
+            margin-right: 8px;
+            color: #00bcd4;
+        }
+
+        /* Contact Items */
+        .contact-box {
+            text-align: center;
+            padding: 10px 20px;
+        }
+
+        .contact-icon {
+            font-size: 35px;
+            color: #00bcd4;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Appointment Button */
+        .appointment-btn {
+            background: #00bcd4;
+            color: #fff;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .appointment-btn:hover {
+            background: #0096a5;
+        }
+
+        .signup-btn {
+            background: #065a74;
+            color: #fff;
+            padding: 12px 22px;
+            font-weight: 1000;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .signup-btn:hover {
+            background: #033f50;
+        }
+
+
+        /* Navbar */
+        .navbar-custom {
+            background: #12c4d9;
+        }
+
+        .navbar-custom .nav-link {
+            color: #fff !important;
+            font-size: 17px;
+            padding-right: 25px;
+            font-weight: 600;
+        }
+
+        .navbar-custom .nav-link:hover {
+            opacity: 0.7;
+        }
+
+        
+    </style>
+</head>
+    </style>
+</head>
+
+<body>
+
+
+    <!-- 🔹 Opening Hours -->
+    <div class="top-bar">
+        Opening Hours: Monday to Sunday- 8am to 10pm
+    </div>
+
+    <!-- 🔹 Logo + Email + Phone + Appointment + Sign Up -->
+    <div class="container py-3">
+        <div class="row align-items-center text-center">
+
+            <!-- Logo -->
+            <div class="col-md-3 d-flex justify-content-center">
+                <div class="logo">
+                    <span class="logo-icon">🧬</span> VitaCare
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-3 contact-box">
+                <i class="bi bi-envelope contact-icon"></i>
+                <div class="contact-title">Email</div>
+                <div>info@vitacare.com</div>
+            </div>
+
+            <!-- Phone -->
+            <div class="col-md-3 contact-box">
+                <i class="bi bi-telephone contact-icon"></i>
+                <div class="contact-title">Call Now</div>
+                <div>+91 98765 43210</div>
+            </div>
+
+            <!-- Appointment + Sign Up Buttons -->
+            <div class="col-md-3 text-center d-flex justify-content-center gap-2">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'book_appointment' %}" class="appointment-btn">APPOINTMENT</a>
+                {% else %}
+                    <a href="{% url 'login' %}?next={% url 'book_appointment' %}" class="appointment-btn">APPOINTMENT</a>
+                {% endif %}
+              
+               
+                <a href="{% url 'signup' %}" class="signup-btn">SIGN UP</a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 🔹 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">SERVICE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'doctors' %}">DOCTORS</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="{% url 'blog' %}">BLOGS</a></li>
+                     
+
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">CONTACT</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+<!-- HERO -->
+<div class="hero">
+    <h1 style="text-align: center;">Health & Wellness Blogs</h1>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container my-5">
+
+    <!-- FILTER BAR -->
+    <div class="text-center mb-4">
+        <button class="btn btn-outline-primary m-2">💙 Heart Care</button>
+        <button class="btn btn-outline-primary m-2">🧠 Mental Health</button>
+        <button class="btn btn-outline-primary m-2">💪 Fitness</button>
+        <button class="btn btn-outline-primary m-2">🧒 Child Care</button>
+        <button class="btn btn-outline-primary m-2">🩺 General Health</button>
+    </div>
+
+    <div class="row">
+
+        <!-- BLOG SECTION -->
+        <div class="col-lg-8">
+
+            <!-- BLOG 1 -->
+            <div class="card blog-card mb-4">
+                <img src="https://cdn.pixabay.com/photo/2024/09/01/11/10/ai-generated-9013756_640.jpg" class="card-img-top">
+
+                <div class="card-body">
+                    <span class="category-badge">Heart Care</span>
+                    <h3 class="mt-3">How to Maintain a Healthy Heart</h3>
+
+                    <p class="text-muted mb-1"><i class="bi bi-person-fill"></i> Dr. Aditya Rao</p>
+                    <p class="text-muted"><i class="bi bi-calendar"></i> Nov 23, 2025</p>
+
+                    <p>Heart diseases are increasing every year. This blog explains lifestyle changes, nutrition habits, and physical exercises that can help maintain a strong, healthy heart throughout life.</p>
+
+                    <a href="#" class="fw-bold text-primary">Read More →</a>
+                </div>
+            </div>
+
+            <!-- BLOG 2 -->
+            <div class="card blog-card mb-4">
+                <img src="https://cdn.pixabay.com/photo/2015/05/26/09/05/doctor-784329_640.png" class="card-img-top">
+
+                <div class="card-body">
+                    <span class="category-badge">General Health</span>
+                    <h3 class="mt-3">Why Regular Health Checkups Are Important</h3>
+
+                    <p class="text-muted mb-1"><i class="bi bi-person-fill"></i> Dr. Lakshmi Menon</p>
+                    <p class="text-muted"><i class="bi bi-calendar"></i> Oct 10, 2025</p>
+
+                    <p>Regular health checkups help detect hidden diseases at an early stage and prevent serious medical complications. Learn which tests you should take and how often.</p>
+
+                    <a href="#" class="fw-bold text-primary">Read More →</a>
+                </div>
+            </div>
+
+            <!-- BLOG 3 -->
+            <div class="card blog-card mb-4">
+                <img src="http://wellbeingnutrition.com/cdn/shop/articles/7-vitamin-c-benefits-for-skin-immunity-6f5f3851-aa17-4092-9e47-bbd17e571a14.webp?v=1762760064" class="card-img-top">
+
+                <div class="card-body">
+                    <span class="category-badge">Immunity</span>
+                    <h3 class="mt-3">10 Proven Tips to Boost Your Immunity</h3>
+
+                    <p class="text-muted mb-1"><i class="bi bi-person-fill"></i> Dr. Rohan Verma</p>
+                    <p class="text-muted"><i class="bi bi-calendar"></i> Dec 2, 2025</p>
+
+                    <p>Immunity protects you from infections. This article covers natural ways to build your immune system through diet, sleep, hydration, vitamins, and exercise.</p>
+
+                    <a href="#" class="fw-bold text-primary">Read More →</a>
+                </div>
+            </div>
+
+            <!-- PAGINATION -->
+            <nav>
+            
+            </nav>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="col-lg-4">
+
+            <!-- TRENDING -->
+            <div class="sidebar-box mb-4">
+                <h4 class="mb-3">🔥 Trending Articles</h4>
+
+                <p>• Best Foods for Diabetes Control</p>
+                <p>• How to Reduce Anxiety Naturally</p>
+                <p>• 7 Early Signs of Vitamin Deficiency</p>
+                <p>• Tips for Healthy Pregnancy</p>
+            </div>
+
+            <!-- HEALTH TIPS -->
+            <div class="sidebar-box mb-4">
+                <h4 class="mb-3">💡 Daily Health Tips</h4>
+
+                <p>✔ Drink 3–4 liters of water daily</p>
+                <p>✔ Walk 7,000–10,000 steps</p>
+                <p>✔ Eat fresh fruits and vegetables</p>
+                <p>✔ Sleep at least 7–8 hours</p>
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="sidebar-box">
+                <h4 class="mb-3">📩 Subscribe for Updates</h4>
+                <input class="form-control mb-3" placeholder="Enter your email">
+                <button class="btn btn-primary w-100">Subscribe</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+    
+<!-- FOOTER -->
+<footer style="background-color:#0f60b1; color:white; padding:50px 20px; display:flex; justify-content:space-around; flex-wrap:wrap; margin-top:40px;">
+        <div style="width:250px;">
+            <h2 style="color:white;">Vitacare</h2>
+            <p>Providing advanced medical care with a focus on patient comfort and safety. Your health, our priority.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <p>Home</p>
+            <p>About Us</p>
+            <p>Doctors</p>
+            <p>Services</p>
+        </div>
+        <div>
+            <h3>Legal</h3>
+            <p>Privacy Policy</p>
+            <p>Terms of Service</p>
+            <p>Cookie Policy</p>
+        </div>
+        <div>
+            <h3></h3>
+            H.NO.8-2-120/86
+            Bnajara Hills,Road No.12
+            <p>Hyderabad,Telangana-500034</p>
+              <div class="social-icons mt-3">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-whatsapp"></i></a>
+                </div>
+                <p>
+                    <p>
+            <input type="email" placeholder="Email address" style="padding:10px; border-radius:5px; border:none; width:180px;">
+            
+            <button style="padding:10px 15px; margin-left:5px; border:none; border-radius:5px; background-color:#0a6cf1; color:white; cursor:pointer;">Go</button>
+                </p></p>
+        </div>
+        <div style="width:100%; text-align:center; margin-top:30px; border-top:1px solid gray; padding-top:20px;">
+            © 2025 Vitacare Health Inc. All rights reserved.
+        </div>
+    </footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!----icons-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
